@@ -73,7 +73,7 @@ spec:
         severity: warning
 
 ```
-Notice that the label ```prometheus: example``` should be the same as the ruleSelector of your Prometheus CRD.
+Notice that the label ```prometheus: example``` and ```role: alert-rules``` should be the same as the ruleSelector of your Prometheus CRD.
 Example of ruleSelector:
 ```
   ruleSelector:

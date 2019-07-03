@@ -73,7 +73,17 @@ spec:
         severity: warning
 
 ```
-Now you should create this CRD and the Prometheus should load that by himself without any further input from our side.
+Notice that the label ```prometheus: example``` should be the same as the ruleSelector of your Prometheus CRD.
+Example of ruleSelector:
+```
+  ruleSelector:
+    matchLabels:
+      role: alert-rules
+      prometheus: example
+```
+You can read more here (https://github.com/coreos/prometheus-operator/blob/master/Documentation/user-guides/alerting.md)
+
+Now you just create this CRD and the Prometheus should load that by himself without any further input from our side.
 
 You can check if the Prometheus applied that CRD, using the ConfigMap configuration.
 Just run the following command: ```oc get ConfigMap prometheus-example-rulefiles-0 -o yaml```
